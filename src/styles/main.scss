@@ -1,0 +1,245 @@
+@import './vars.scss';
+
+/* -----------------------------------------------------------
+   Global & Layout (STRICT Layout for Footer)
+----------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  // Kept smooth transitions
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+html, body {
+  // Essential for sticky footer layout
+  height: 100%; 
+  margin: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: lighten($bg, 2%); 
+  color: $text;
+  
+  // Flex layout for pushing content up and footer down
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* -----------------------------------------------------------
+   Main (Allows content to grow and push footer down)
+----------------------------------------------------------- */
+.main {
+  padding: 40px 0; // Increased padding for main content
+  flex-grow: 1; // Allows the main content area to take up all available space
+}
+
+/* -----------------------------------------------------------
+   Header (Enhanced Depth)
+----------------------------------------------------------- */
+.header {
+  background: linear-gradient(90deg, #0d1a2f, #1e293b);
+  color: white;
+  padding: 18px 0;
+  // Increased shadow for better depth
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__brand {
+  margin: 0;
+  font-size: 24px; // Slightly larger brand text
+  font-weight: 800; // Extra bold
+  letter-spacing: -0.5px;
+}
+
+.header__nav .btn {
+  margin-left: 16px; // More spacing
+}
+
+/* -----------------------------------------------------------
+   Buttons (SIGNIFICANTLY ENHANCED - 3D/Neumorphic Feel)
+----------------------------------------------------------- */
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px; // Softer, more modern corner radius
+  border: 1px solid transparent; // Preparation for secondary button style
+  cursor: pointer;
+  font-weight: 600;
+  // Added slight text lift
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.btn--primary {
+  // Using a cleaner, primary-focused gradient
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: white;
+  padding: 14px 24px; // Larger touch target
+  border-radius: 14px; 
+  // Deep, prominent shadow for 3D lift
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2); 
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  &:hover {
+    // Shadow shifts slightly darker and wider
+    box-shadow: 0 12px 35px rgba(79, 70, 229, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3); 
+    transform: translateY(-3px); // More aggressive lift
+  }
+  
+  &:active {
+    // Simulates being pressed into the screen
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+// Example of a beautiful secondary button
+.btn--secondary {
+  background: #ffffff;
+  color: #4f46e5;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  
+  &:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  }
+}
+
+/* -----------------------------------------------------------
+   Assignments List (Subtle enhancements for visual polish)
+----------------------------------------------------------- */
+.input {
+  // Removed focus ring box-shadow for cleaner look, relying on border
+  &:focus {
+    outline: none;
+    border-color: #4f46e5; 
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); // Lighter focus ring
+  }
+}
+
+.cards {
+  gap: 24px; // More spacing
+}
+
+.card {
+  padding: 22px 24px; 
+  border-radius: 18px; // Even softer corners
+  background: #ffffff; 
+  // Lighter initial shadow
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05); 
+  border: 1px solid #f1f5f9; // Very light internal border
+  
+  &:hover {
+    transform: translateY(-5px); // Stronger lift
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18), 0 0 0 1px #4f46e5; // Premium hover effect
+    border-color: #4f46e5; // Primary color border on hover
+  }
+}
+
+.badge {
+  // Added a very subtle inset shadow for depth on the badge
+  box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.05); 
+}
+
+/* -----------------------------------------------------------
+   Panels / Tables (Final polish)
+----------------------------------------------------------- */
+.panel {
+  padding: 24px; // More internal padding
+  border-radius: 20px; 
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07); // Slightly deeper shadow
+  border: 1px solid #e2e8f0; 
+}
+
+.result-table th {
+  background-color: #f1f5f9; // Slightly darker header background
+}
+
+/* -----------------------------------------------------------
+   Footer (FIXED to Bottom)
+----------------------------------------------------------- */
+.footer {
+  // Removed margin-top as the flex-grow handles spacing
+  margin-top: 0; 
+  
+  // Persistent fixed position at the very bottom
+  position: sticky; 
+  bottom: 0;
+  width: 100%;
+  
+  background: #1e293b;
+  color: #94a3b8; 
+  padding: 16px 0;
+  text-align: center; // Centering footer text
+  font-size: 14px;
+  
+  // Added top shadow for lift, contrasting the header
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2); 
+}
+
+@media (min-width: 641px) {
+  .attempt__grid {
+    grid-template-columns: 420px 1fr; // Slightly wider sidebar
+  }
+}
+
+@media (min-width: 1024px) {
+  .assign-list .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* -----------------------------------------------------------
+   Navigation Enhancement (Back to List)
+----------------------------------------------------------- */
+.nav-back {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px; // Provides good separation
+  padding: 0 4px;
+
+  .nav-back__link {
+    display: flex;
+    align-items: center;
+    color: #4f46e5; // Primary color link
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    
+    // Smooth transition for color and transform
+    transition: color 0.2s ease, transform 0.2s ease; 
+
+    // Icon Placeholder (You'd use a real SVG/icon font here)
+    &::before {
+      content: '←'; // Placeholder for a left arrow icon
+      margin-right: 6px;
+      font-size: 18px;
+      line-height: 1;
+      transform: translateX(0);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: #3730a3; // Darker primary color on hover
+      // Slight movement to indicate interactivity
+      &::before {
+        transform: translateX(-2px); 
+      }
+    }
+  }
+}
+
+
+
