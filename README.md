@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# SQLStudio: Interactive SQL Learning Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+SQLStudio is a modern, interactive web application designed to help students master SQL through practical assignments, a secure query execution environment, and intelligent, AI-powered hints.
 
-## Available Scripts
+![Home Page](assets/home.png)
+![Ques Page](assets/ques.png)
+![output Page](assets/output.png)
+![hint Page](assets/hint.png)
 
-In the project directory, you can run:
 
-### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+This README provides setup and running instructions for both the frontend (React) and backend (Node/Express).
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+##  Tech Stack
 
-### `npm run build`
+| Layer        | Technology          | Purpose                                      |
+|------------- |------------------- |---------------------------------------------|
+| Frontend     | React.js, SCSS, Monaco Editor | UI, styling, professional SQL editing |
+| Backend      | Node.js / Express.js | API server, query security, and LLM integration |
+| Sandbox DB   | PostgreSQL          | Secure environment for running student queries |
+| System DB    | MongoDB (Optional)  | User data, attempt history                  |
+| AI Hinting   | OpenAI / Gemini     | Provides structured hints without revealing solutions |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+##  Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Before running the project, ensure the following are installed:
 
-### `npm run eject`
+- Node.js (LTS version recommended)
+- npm or Yarn
+- PostgreSQL server running locally (or accessible via network)
+- MongoDB server running locally (or accessible via network)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+##  Setup and Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 1. Environment Variables
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create a `.env` file inside the `backend/` directory using the provided `.env.example` as a template.
 
-## Learn More
+```env
+PORT=5000
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# PostgreSQL Sandbox Database Configuration
+PG_HOST=localhost
+PG_PORT=5432
+PG_USER=postgres
+PG_PASSWORD=YOUR_POSTGRES_PASSWORD
+PG_DATABASE=sql_assignments
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# MongoDB System Database Configuration
+MONGO_URI=mongodb://127.0.0.1:27017/sql_studio
 
-### Code Splitting
+# LLM API Key for Hint Generation
+OPENAI_API_KEY=YOUR_LLM_API_KEY
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+2. Database Setup
+a. PostgreSQL (Assignment Sandbox)
 
-### Analyzing the Bundle Size
+Ensure your PostgreSQL server is running.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Create the database specified in PG_DATABASE (e.g., sql_assignments).
 
-### Making a Progressive Web App
+Execute the seed script to create tables and populate initial assignments:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+psql -U postgres -d sql_assignments -f seed.sql
 
-### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+b. MongoDB (User System)
 
-### Deployment
+Ensure your MongoDB server is running.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The application will connect to the sql_studio database using the MONGO_URI.
+No manual seeding is required for initial setup.
 
-### `npm run build` fails to minify
+🚀 Running the Project
+1. Backend
+cd backend
+npm install
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+The backend API will be available at http://localhost:5000
+.
+
+2. Frontend
+cd frontend
+# Create frontend/.env if needed with:
+# REACT_APP_BACKEND_URL=http://localhost:5000
+npm install
+npm start
+
+
+The frontend application will open in your browser at http://localhost:3000
+.
